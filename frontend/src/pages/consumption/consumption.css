@@ -1,0 +1,113 @@
+/* même ADN visuel que le layout */
+.csp-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.csp-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.csp-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 950;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.csp-subtitle {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.csp-card {
+    background: rgba(255,255,255,0.95);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.06);
+}
+
+.csp-card-body {
+    padding: 16px;
+}
+
+.csp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.csp-hint {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.csp-muted {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    line-height: 1.4;
+}
+
+.csp-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(107, 122, 18, 0.12);
+    color: #3f4a07;
+    font-weight: 950;
+    font-size: 12px;
+    border: 1px solid rgba(107, 122, 18, 0.25);
+}
+
+.csp-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.csp-btn {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    font-weight: 950;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    user-select: none;
+}
+
+.csp-btn-primary {
+    background: linear-gradient(135deg, #6b7a12 0%, #3f4a07 100%);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 14px 30px rgba(107, 122, 18, 0.25);
+}
+
+.csp-btn-primary:hover { filter: brightness(1.03); }
+.csp-btn-primary:active { transform: scale(0.98); }
+
+.csp-btn-ghost {
+    background: white;
+    color: #0f172a;
+}
+
+.csp-divider {
+    height: 1px;
+    background: rgba(15, 23, 42, 0.08);
+    margin: 12px 0;
+}

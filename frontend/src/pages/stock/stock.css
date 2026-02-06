@@ -1,0 +1,170 @@
+/* Layout / headings */
+.stk-page { display: flex; flex-direction: column; gap: 14px; }
+.stk-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.stk-title { margin: 0; font-size: 18px; font-weight: 950; color: #0f172a; letter-spacing: -0.02em; }
+.stk-subtitle { margin: 6px 0 0; font-size: 12px; font-weight: 700; color: #64748b; }
+
+/* Card */
+.stk-card {
+    background: rgba(255,255,255,0.95);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.06);
+}
+.stk-card-body { padding: 16px; }
+.stk-divider { height: 1px; background: rgba(15, 23, 42, 0.08); margin: 12px 0; }
+
+.stk-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 10px; border-radius: 999px;
+    background: rgba(107, 122, 18, 0.12);
+    color: #3f4a07; font-weight: 950; font-size: 12px;
+    border: 1px solid rgba(107, 122, 18, 0.25);
+}
+
+/* Buttons */
+.stk-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stk-btn {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    font-weight: 950;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, opacity .12s ease;
+    user-select: none;
+    background: white;
+    color: #0f172a;
+}
+.stk-btn:active { transform: scale(0.98); }
+.stk-btn:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.stk-btn-primary {
+    background: linear-gradient(135deg, #6b7a12 0%, #3f4a07 100%);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 14px 30px rgba(107, 122, 18, 0.25);
+}
+.stk-btn-primary:hover { filter: brightness(1.03); }
+
+.stk-btn-dark {
+    background: rgba(15, 23, 42, 0.92);
+    color: white;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.18);
+}
+
+/* Inputs */
+.stk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .stk-grid { grid-template-columns: 1fr; } }
+
+.stk-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+.stk-input, .stk-select {
+    width: 100%;
+    padding: 10px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    outline: none;
+    font-weight: 800;
+    color: #0f172a;
+    background: white;
+}
+.stk-input:focus, .stk-select:focus {
+    border-color: rgba(107, 122, 18, 0.45);
+    box-shadow: 0 0 0 4px rgba(107, 122, 18, 0.12);
+}
+
+/* Table */
+.stk-tableWrap { overflow-x: auto; }
+.stk-table { width: 100%; border-collapse: collapse; }
+.stk-th {
+    text-align: left;
+    padding: 12px 10px;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 900;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    background: rgba(15,23,42,0.02);
+}
+.stk-td {
+    padding: 12px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+.stk-row:hover { background: rgba(15, 23, 42, 0.02); }
+
+.stk-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 950;
+    font-size: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    background: rgba(15, 23, 42, 0.04);
+}
+/* Variantes grids pour pages autres que stock */
+.stk-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stk-grid-4 { grid-template-columns: 2fr 2fr 1fr 180px; }
+
+@media (max-width: 900px) {
+    .stk-grid-2 { grid-template-columns: 1fr; }
+    .stk-grid-4 { grid-template-columns: 1fr; }
+}
+
+.stk-help {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #64748b;
+}
+
+.stk-error {
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #b91c1c;
+}
+
+.stk-panel {
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: rgba(15, 23, 42, 0.03);
+}
+
+.stk-disabled {
+    opacity: 0.85;
+}
+.stk-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:900;
+    border:1px solid rgba(15,23,42,0.10);
+}
+
+/* ✅ Disponible = vert */
+.stk-pill-available{
+    background: rgba(34, 197, 94, 0.12);
+    color: #166534;
+    border-color: rgba(34, 197, 94, 0.28);
+}
+
+/* ✅ Consommé = rouge */
+.stk-pill-consumed{
+    background: rgba(239, 68, 68, 0.12);
+    color: #7f1d1d;
+    border-color: rgba(239, 68, 68, 0.28);
+}

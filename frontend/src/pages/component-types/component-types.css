@@ -1,0 +1,838 @@
+/* =========================================================
+   Base layout
+   ========================================================= */
+
+/* Utilise les mêmes couleurs que ton layout */
+.ct-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ct-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.ct-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 950;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.ct-subtitle {
+    margin: 6px 0 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+/* =========================================================
+   Cards
+   ========================================================= */
+.ct-card {
+    background: rgba(255,255,255,0.95);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(2, 6, 23, 0.06);
+}
+
+.ct-card-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ct-card-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 950;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.ct-card-body {
+    padding: 16px;
+}
+
+/* =========================================================
+   Grid
+   ========================================================= */
+.ct-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1000px) {
+    .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    .ct-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   Field
+   ========================================================= */
+.ct-field { display: flex; flex-direction: column; gap: 6px; }
+
+.ct-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 800;
+}
+
+.ct-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    background: white;
+    color: #0f172a;
+    outline: none;
+    transition: box-shadow .15s ease, border-color .15s ease, transform .12s ease;
+}
+
+.ct-input:hover {
+    border-color: rgba(15, 23, 42, 0.18);
+}
+
+.ct-input:focus {
+    border-color: rgba(107, 122, 18, 0.45);
+    box-shadow: 0 0 0 4px rgba(107, 122, 18, 0.12);
+}
+
+.ct-input:disabled{
+    opacity: .75;
+    background: rgba(248,250,252,0.7);
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   Sections inside form
+   ========================================================= */
+.ct-box {
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    border-radius: 18px;
+    padding: 12px;
+    background: linear-gradient(180deg, rgba(15,23,42,0.02), transparent);
+}
+
+.ct-box-title {
+    font-weight: 950;
+    color: #0f172a;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+}
+
+.ct-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+.ct-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 14px;
+}
+
+.ct-btn {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    font-weight: 950;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, background .12s ease;
+    user-select: none;
+}
+
+.ct-btn:hover {
+    filter: brightness(1.02);
+}
+
+.ct-btn:active {
+    transform: scale(0.98);
+}
+
+.ct-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ct-btn-primary {
+    background: linear-gradient(135deg, #6b7a12 0%, #3f4a07 100%);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 14px 30px rgba(107, 122, 18, 0.25);
+}
+.ct-btn-primary:hover { filter: brightness(1.04); }
+
+.ct-btn-dark {
+    background: rgba(15, 23, 42, 0.92);
+    color: white;
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.18);
+}
+.ct-btn-dark:hover { filter: brightness(1.04); }
+
+/* =========================================================
+   Table
+   ========================================================= */
+.ct-table-wrap {
+    overflow: auto;
+    border-radius: 18px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ct-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+    background: white;
+}
+
+.ct-th {
+    text-align: left;
+    padding: 12px 12px;
+    font-size: 12px;
+    font-weight: 950;
+    color: #64748b;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    background: #fbfcff;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.ct-td {
+    padding: 12px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.ct-tr:hover .ct-td {
+    background: rgba(15, 23, 42, 0.02);
+}
+
+/* (polish) zebra léger */
+.ct-table tbody tr:nth-child(even) .ct-td {
+    background: rgba(248,250,252,0.35);
+}
+.ct-table tbody tr:hover .ct-td {
+    background: rgba(15, 23, 42, 0.03);
+}
+
+/* =========================================================
+   Badge
+   ========================================================= */
+.ct-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(107, 122, 18, 0.12);
+    color: #3f4a07;
+    font-weight: 950;
+    font-size: 12px;
+    border: 1px solid rgba(107, 122, 18, 0.25);
+}
+
+/* =========================================================
+   Form wide option
+   ========================================================= */
+.ct-card.ct-wide {
+    max-width: 1200px;   /* augmente ici (ex: 1400px) */
+    width: 100%;
+    margin: 0 auto;      /* centre */
+}
+
+/* (optionnel) grid plus confortable */
+.ct-card.ct-wide .ct-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 colonnes */
+    gap: 14px;
+}
+
+/* (optionnel) sur grands écrans -> 3 colonnes */
+@media (min-width: 1400px) {
+    .ct-card.ct-wide .ct-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   Image Picker
+   ========================================================= */
+.imgpicker{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.imgpicker-preview{
+    position:relative;
+    width:100%;
+    height:160px;
+    border-radius:18px;
+    border:1px dashed rgba(15,23,42,0.18);
+    overflow:hidden;
+    background: #fbfcff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.imgpicker-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.imgpicker-empty{
+    font-weight:900;
+    color:#64748b;
+    font-size:12px;
+}
+
+.imgpicker-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: rgba(2,6,23,0.35);
+    opacity:0;
+    transition: opacity .15s ease;
+}
+
+.imgpicker-preview:hover .imgpicker-overlay{ opacity:1; }
+
+.imgpicker-overlay span{
+    background: rgba(255,255,255,0.92);
+    color:#0f172a;
+    font-weight:950;
+    padding:8px 12px;
+    border-radius:999px;
+}
+
+.imgpicker-actions{
+    display:flex;
+    gap:10px;
+    justify-content:flex-end;
+}
+
+.imgpicker-progress{
+    position:relative;
+    height:12px;
+    border-radius:999px;
+    background: rgba(15,23,42,0.08);
+    overflow:hidden;
+}
+
+.imgpicker-bar{
+    height:100%;
+    background: linear-gradient(135deg, #6b7a12 0%, #3f4a07 100%);
+}
+
+.imgpicker-pct{
+    margin-top:6px;
+    font-size:12px;
+    font-weight:900;
+    color:#64748b;
+    text-align:right;
+}
+
+/* =========================================================
+   Modal
+   ========================================================= */
+.ct-modal-backdrop{
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 9999;
+}
+
+.ct-modal{
+    width: min(980px, 100%);
+    max-height: min(82vh, 800px);
+    background: #fff;
+    border-radius: 18px;
+    border: 1px solid rgba(15,23,42,0.14);
+    box-shadow: 0 18px 60px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ✅ option XL (utile pour le modal de création) */
+.ct-modal-xl{
+    width: min(1100px, 100%);
+    max-height: calc(100vh - 40px);
+}
+
+.ct-modal-header{
+    padding: 14px 14px;
+    border-bottom: 1px solid rgba(15,23,42,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: linear-gradient(to bottom, rgba(248,250,252,.95), #fff);
+}
+
+.ct-modal-title{
+    font-weight: 950;
+    color: #0f172a;
+}
+
+.ct-modal-actions{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ct-btn-ghost{
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(15,23,42,0.12);
+    background: #fff;
+    font-weight: 900;
+    cursor: pointer;
+    transition: background .12s ease, transform .12s ease, filter .12s ease;
+}
+.ct-btn-ghost:hover{
+    background: rgba(248,250,252,0.9);
+}
+.ct-btn-ghost:active{
+    transform: scale(0.98);
+}
+
+.ct-modal-body{
+    padding: 14px;
+    overflow: auto;
+}
+
+.ct-modal-footer{
+    padding: 12px 14px;
+    border-top: 1px solid rgba(15,23,42,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+}
+
+.ct-modal-empty{
+    padding: 28px 12px;
+    text-align: center;
+    font-weight: 900;
+    color: #334155;
+}
+
+.ct-modal-hint{
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #64748b;
+}
+
+/* =========================================================
+   Assets list (modal assets)
+   ========================================================= */
+.ct-assets-list{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ct-asset-row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(15,23,42,0.10);
+    background: rgba(248,250,252,0.6);
+}
+
+.ct-asset-main{
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ct-asset-name{
+    font-weight: 950;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 640px;
+}
+
+.ct-asset-meta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #64748b;
+}
+
+.ct-asset-actions{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ct-btn-link{
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(15,23,42,0.12);
+    background: #fff;
+    font-weight: 900;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: filter .12s ease, transform .12s ease;
+}
+.ct-btn-link:hover{ filter: brightness(1.02); }
+.ct-btn-link:active{ transform: scale(0.98); }
+
+.ct-btn-danger{
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(239,68,68,0.25);
+    background: rgba(239,68,68,0.92);
+    color: #fff;
+    font-weight: 950;
+    cursor: pointer;
+    transition: filter .12s ease, transform .12s ease;
+}
+.ct-btn-danger:hover{ filter: brightness(1.03); }
+.ct-btn-danger:active{ transform: scale(0.98); }
+
+/* =========================================================
+   ✅ Optional Premium Form (si tu utilises mes classes ctf-)
+   Tu peux l’ignorer si tu gardes ton JSX actuel.
+   ========================================================= */
+.ctf-shell{
+    background: #fff;
+    border: 1px solid rgba(15,23,42,.10);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 55px rgba(2,6,23,.08);
+}
+
+.ctf-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap: 16px;
+    padding: 18px 18px 14px;
+    background:
+            radial-gradient(900px 220px at 0% 0%, rgba(107,122,18,.12), transparent 55%),
+            radial-gradient(700px 220px at 100% 0%, rgba(99,102,241,.10), transparent 55%),
+            linear-gradient(to bottom, rgba(248,250,252,.95), #fff);
+    border-bottom: 1px solid rgba(15,23,42,.08);
+}
+
+.ctf-title{
+    font-size: 16px;
+    font-weight: 950;
+    color: #0f172a;
+    letter-spacing: .2px;
+}
+
+.ctf-subtitle{
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #64748b;
+    display:flex;
+    align-items:center;
+    gap: 8px;
+}
+
+.ctf-pill{
+    display:inline-flex;
+    align-items:center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(15,23,42,.06);
+    border: 1px solid rgba(15,23,42,.10);
+    color: #0f172a;
+    font-weight: 950;
+    font-size: 11px;
+}
+
+.ctf-status{
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(245,158,11,.35);
+    background: rgba(245,158,11,.08);
+    color: #92400e;
+    font-size: 12px;
+    font-weight: 950;
+}
+.ctf-status.ok{
+    border-color: rgba(34,197,94,.35);
+    background: rgba(34,197,94,.08);
+    color: #166534;
+}
+
+.ctf-body{
+    padding: 16px;
+    display:grid;
+    gap: 14px;
+}
+
+.ctf-section{
+    border: 1px solid rgba(15,23,42,.08);
+    background: rgba(248,250,252,.55);
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.ctf-section-title{
+    font-size: 12px;
+    font-weight: 950;
+    color: #0f172a;
+    margin-bottom: 10px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+}
+.ctf-section-title::before{
+    content:"";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(15,23,42,.35);
+}
+
+.ctf-grid{
+    display:grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 12px;
+}
+
+.ctf-span-2{ grid-column: span 2; }
+
+@media (max-width: 980px){
+    .ctf-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px){
+    .ctf-grid{ grid-template-columns: 1fr; }
+    .ctf-span-2{ grid-column: span 1; }
+}
+
+.ctf-card{
+    background: #fff;
+    border: 1px solid rgba(15,23,42,.10);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 26px rgba(2,6,23,.06);
+}
+
+.ctf-card-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.ctf-card-title{
+    font-size: 13px;
+    font-weight: 950;
+    color: #0f172a;
+}
+.ctf-card-subtitle{
+    margin-top: 3px;
+    font-size: 12px;
+    font-weight: 750;
+    color: #64748b;
+}
+
+.ctf-tag{
+    display:inline-flex;
+    align-items:center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(15,23,42,.10);
+    background: rgba(15,23,42,.05);
+    font-size: 11px;
+    font-weight: 950;
+    color:#0f172a;
+}
+.ctf-tag.ghost{ opacity:.65; }
+
+.ctf-note{
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 750;
+    color: #64748b;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(15,23,42,.04);
+    border: 1px dashed rgba(15,23,42,.14);
+}
+
+.ctf-hint{
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 750;
+    color: #64748b;
+}
+
+/* Filebox premium (si tu changes ton JSX pour utiliser <label class="ctf-filebox">) */
+.ctf-filebox{
+    display:block;
+    cursor:pointer;
+    user-select:none;
+    margin-top: 8px;
+}
+.ctf-filebox input{ display:none; }
+.ctf-filebox-inner{
+    display:flex;
+    gap: 12px;
+    align-items:center;
+    justify-content:space-between;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px dashed rgba(15,23,42,.20);
+    background: rgba(248,250,252,.85);
+    transition: transform .12s ease, border-color .12s ease, background .12s ease;
+}
+.ctf-filebox:hover .ctf-filebox-inner{
+    border-color: rgba(107, 122, 18, .45);
+    background: rgba(107, 122, 18, .06);
+    transform: translateY(-1px);
+}
+.ctf-filebox-icon{
+    width: 34px;
+    height: 34px;
+    border-radius: 12px;
+    border: 1px solid rgba(15,23,42,.12);
+    background: #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight: 950;
+    color:#0f172a;
+}
+.ctf-filebox-text{
+    flex: 1;
+    min-width: 0;
+}
+.ctf-filebox-title{
+    font-size: 13px;
+    font-weight: 950;
+    color:#0f172a;
+    white-space: nowrap;
+    overflow:hidden;
+    text-overflow: ellipsis;
+}
+.ctf-filebox-sub{
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 750;
+    color:#64748b;
+}
+.ctf-filebox-btn{
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(15,23,42,.12);
+    background: rgba(15,23,42,.92);
+    color:#fff;
+    font-weight: 950;
+    font-size: 12px;
+}
+
+.ctf-footer{
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(15,23,42,.10);
+}
+
+.ctf-footer-hint{
+    font-size: 12px;
+    font-weight: 800;
+    color: #64748b;
+}
+.ctf-footer-hint.ok{ color:#166534; }
+
+.ctf-footer-right{
+    display:flex;
+    gap: 10px;
+    align-items:center;
+    flex-wrap: wrap;
+}
+.ct-actions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+.ct-btn-danger{
+    background:#ef4444;
+    border-color:#ef4444;
+    color:#fff;
+}
+.ct-btn-danger:hover{
+    filter: brightness(0.95);
+}
+.ct-input {
+    height: 42px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.15);
+    outline: none;
+    font-weight: 700;
+    width: 100%;
+    max-width: 520px;
+}
+.ct-input:focus {
+    border-color: rgba(107, 122, 18, 0.6);
+    box-shadow: 0 0 0 3px rgba(107, 122, 18, 0.12);
+}
